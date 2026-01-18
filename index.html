@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biblioteca de Notas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <h1>Notas</h1>
+    <nav>
+      <button onclick="showSection('create')">Nova nota</button>
+      <button onclick="showSection('library')">Biblioteca</button>
+    </nav>
+  </header>
+
+  <!-- APP -->
+  <div id="app">
+
+    <!-- MAIN -->
+    <main>
+
+      <!-- CRIAR NOTA -->
+      <section id="create" class="section active">
+        <h2>Criar nota</h2>
+
+        <input id="title" type="text" placeholder="Título da nota" />
+        <textarea id="text" placeholder="Escreva sua nota..."></textarea>
+        <input id="category" type="text" placeholder="Categoria (ex: estudo, ideia)" />
+
+        <button class="primary" onclick="saveNote()">Salvar</button>
+      </section>
+
+      <!-- BIBLIOTECA -->
+      <section id="library" class="section">
+        <h2>Biblioteca</h2>
+
+        <div class="controls">
+          <input
+            id="search"
+            type="text"
+            placeholder="Buscar nota..."
+            oninput="renderNotes(getOrder())"
+          />
+
+          <select id="order" onchange="renderNotes(getOrder())">
+            <option value="recent">Mais recentes</option>
+            <option value="old">Mais antigas</option>
+          </select>
+        </div>
+
+        <!-- CALENDÁRIO -->
+        <div class="calendar">
+          <div class="calendar-header">
+            <button onclick="changeMonth(-1)">‹</button>
+            <span id="calendarMonth"></span>
+            <button onclick="changeMonth(1)">›</button>
+          </div>
+
+          <div class="calendar-grid" id="calendarGrid"></div>
+        </div>
+
+        <!-- AÇÕES -->
+        <button class="secondary" onclick="exportNotes()">Exportar notas</button>
+
+        <input type="file" id="importFile" accept=".txt,.md,.json" hidden />
+        <button
+          class="secondary"
+          onclick="document.getElementById('importFile').click()"
+        >
+          Importar nota
+        </button>
+
+        <button class="secondary" onclick="startFocusMode()">Modo foco</button>
+
+
+        <!-- NOTAS -->
+        <div id="notes" class="notes"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODO FOCO -->
+  <div id="focusMode" class="focus hidden">
+    <div class="focus-content">
+      <button class="focus-close" onclick="closeFocus()">✕</button>
+
+      <h2 id="focusTitle"></h2>
+      <small id="focusMeta"></small>
+      <p id="focusText"></p>
+
+      <div style="margin-top: 20px;">
+        <button onclick="completeFocusNote()">Concluir</button>
+        <button class="secondary" onclick="closeFocus()">Sair</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT -->
+  <script src="script.js"></script>
+
+  <script>
+    function showSection(id) {
+      document.querySelectorAll(".section").forEach(section => {
+        section.classList.remove("active");
+      });
+      document.getElementById(id).classList.add("active");
+    }
+  </script>
+
+</body>
+</html>

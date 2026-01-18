@@ -1,0 +1,274 @@
+/* ===============================
+   RESET & BASE
+================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background: #0f0f14;
+  color: #f2f2f2;
+  min-height: 100vh;
+}
+
+/* ===============================
+   HEADER
+================================ */
+.header {
+  background: #15151f;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h1 {
+  font-size: 22px;
+}
+
+.header nav button {
+  background: none;
+  border: none;
+  color: #f2f2f2;
+  font-size: 14px;
+  margin-left: 12px;
+  cursor: pointer;
+}
+
+.header nav button:hover {
+  text-decoration: underline;
+}
+
+/* ===============================
+   SEÇÕES
+================================ */
+.section {
+  display: none;
+  padding: 24px;
+}
+
+.section.active {
+  display: block;
+}
+
+/* ===============================
+   FORMULÁRIO
+================================ */
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0 16px;
+  border-radius: 6px;
+  border: none;
+  background: #1e1e2a;
+  color: #fff;
+}
+
+textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+/* ===============================
+   BOTÕES
+================================ */
+button {
+  padding: 10px 16px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+button.primary {
+  background: #6a5cff;
+  color: #fff;
+}
+
+button.secondary {
+  background: #2b2b3d;
+  color: #fff;
+}
+
+button.focus {
+  background: #ff6a00;
+  color: #fff;
+  margin-top: 12px;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+/* ===============================
+   BIBLIOTECA
+================================ */
+.controls {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.controls input {
+  flex: 1;
+}
+
+.notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+/* ===============================
+   NOTAS
+================================ */
+.note {
+  background: #1b1b28;
+  padding: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.note:hover {
+  transform: scale(1.02);
+}
+
+.note strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.note small {
+  color: #aaa;
+  font-size: 12px;
+}
+
+.note p {
+  margin: 10px 0;
+  font-size: 14px;
+  line-height: 1.4;
+  max-height: 60px;
+  overflow: hidden;
+}
+
+.note button {
+  margin-right: 8px;
+  font-size: 12px;
+}
+
+/* ===============================
+   CALENDÁRIO
+================================ */
+.calendar {
+  margin: 20px 0;
+  background: #1b1b28;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.calendar-header button {
+  background: none;
+  color: #fff;
+  font-size: 18px;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.calendar-day {
+  text-align: center;
+  padding: 10px 0;
+  border-radius: 6px;
+  background: #252538;
+  cursor: pointer;
+}
+
+.calendar-day:hover {
+  background: #35354d;
+}
+
+.calendar-day.has-note {
+  background: #6a5cff;
+}
+
+.calendar-day.active {
+  outline: 2px solid #ff6a00;
+}
+
+/* ===============================
+   MODO FOCO
+================================ */
+.focus {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 15, 20, 0.95);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.focus.hidden {
+  display: none;
+}
+
+.focus-content {
+  background: #1b1b28;
+  padding: 32px;
+  border-radius: 12px;
+  max-width: 600px;
+  width: 90%;
+  position: relative;
+}
+
+.focus-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  color: #fff;
+  font-size: 18px;
+}
+
+.focus-content h2 {
+  margin-bottom: 8px;
+}
+
+.focus-content small {
+  color: #aaa;
+}
+
+.focus-content p {
+  margin-top: 16px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+/* ===============================
+   RESPONSIVO
+================================ */
+@media (max-width: 600px) {
+  .controls {
+    flex-direction: column;
+  }
+
+  .header {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
